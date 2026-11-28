@@ -3,7 +3,7 @@
    1. Cole apenas o código do vídeo em YOUTUBE_ID (ex.: "dQw4w9WgXcQ").
    2. Atualize DURACAO (ex.: "12 min") e CLASSIFICACAO (ex.: "14 anos").
    3. Opcional: informe o caminho da imagem em CAPA (ex.: "img/capa-its-fine.jpg"). */
-const YOUTUBE_ID = "PIiAgXNmbMo";
+const YOUTUBE_ID = "uYi_rmfMzok";
 const TITULO = "It's Fine";
 const ANO = "2026";
 const DURACAO = "Disponível";
