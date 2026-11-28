@@ -176,6 +176,10 @@ html[data-nav-dir="back"]::view-transition-new(root) {
   transform: none;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 h1,
 h2,
 h3 {
@@ -696,6 +700,10 @@ nav a[aria-current="page"] {
   background:
     linear-gradient(to top, var(--bg) 4%, rgba(11, 10, 14, 0.62) 52%, rgba(11, 10, 14, 0.2) 100%),
     linear-gradient(to right, rgba(11, 10, 14, 0.92) 0%, rgba(11, 10, 14, 0.56) 52%, transparent 88%);
+}
+
+.hero-bg.com-capa {
+  filter: brightness(0.55) saturate(1.1);
 }
 
 .hero-bg.com-capa::after {

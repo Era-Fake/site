@@ -9,7 +9,7 @@
 <style>html,body{background:#0b0a0e;color:#f4eef0;margin:0}</style>
 <link rel="icon" type="image/png" href="img/logo.png">
 <script>try{var d=sessionStorage.getItem('erafake_nav_dir');if(d){document.documentElement.dataset.navDir=d;sessionStorage.removeItem('erafake_nav_dir');}}catch(e){}addEventListener('pagereveal',function(e){if(e.viewTransition){document.documentElement.classList.add('vt-ativo');e.viewTransition.finished.finally(function(){document.documentElement.classList.remove('vt-ativo');});}});</script>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=fallback" rel="stylesheet">
@@ -20,7 +20,7 @@
 
 <main id="conteudo">
 <section class="hero-doc" aria-labelledby="titulo">
-<div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+<div class="hero-bg com-capa" id="heroBg" style="background-image:url('img/Thumb.png')" aria-hidden="true"></div>
 <div class="wrap hero-conteudo">
 <h1 class="glitch" id="titulo">It's Fine</h1>
 <p class="meta" id="meta">Episódio 1 • 2026 • Disponível • Núcleo NegligêncIA</p>
@@ -153,6 +153,6 @@
 </footer>
 
 <script src="js/main.js"></script>
-<script src="js/episodios.js"></script>
+<script src="js/episodios.js?v=2"></script>
 </body>
 </html>
