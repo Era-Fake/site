@@ -698,6 +698,12 @@ nav a[aria-current="page"] {
     linear-gradient(to right, rgba(11, 10, 14, 0.92) 0%, rgba(11, 10, 14, 0.56) 52%, transparent 88%);
 }
 
+.hero-bg.com-capa::after {
+  background:
+    linear-gradient(to top, var(--bg) 6%, rgba(11, 10, 14, 0.78) 54%, rgba(11, 10, 14, 0.35) 100%),
+    linear-gradient(to right, rgba(11, 10, 14, 0.94) 0%, rgba(11, 10, 14, 0.72) 52%, rgba(11, 10, 14, 0.35) 100%);
+}
+
 .hero-conteudo {
   position: relative;
   z-index: 2;
@@ -817,13 +823,28 @@ nav a[aria-current="page"] {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(to top, rgba(11, 10, 14, 0.72) 0%, rgba(11, 10, 14, 0.12) 55%, transparent 100%);
   pointer-events: none;
 }
 
-.cartao-capa > * {
+.cartao-capa > :not(.cartao-thumb) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+}
+
+.cartao-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  transition: transform 0.35s var(--ease-ps5);
+}
+
+.cartao:hover .cartao-thumb {
+  transform: scale(1.05);
 }
 
 .cartao-ep-num {
@@ -1052,6 +1073,13 @@ dialog#modal::backdrop {
 .modal-topo h2,
 .modal-topo h3 {
   margin: 0;
+}
+
+.modal-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
 }
 
 .modal-preview {

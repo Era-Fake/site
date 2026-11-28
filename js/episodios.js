@@ -3,12 +3,12 @@
    1. Cole apenas o código do vídeo em YOUTUBE_ID (ex.: "dQw4w9WgXcQ").
    2. Atualize DURACAO (ex.: "12 min") e CLASSIFICACAO (ex.: "14 anos").
    3. Opcional: informe o caminho da imagem em CAPA (ex.: "img/capa-its-fine.jpg"). */
-const YOUTUBE_ID = "";
+const YOUTUBE_ID = "PIiAgXNmbMo";
 const TITULO = "It's Fine";
 const ANO = "2026";
-const DURACAO = "Em edição";
-const CLASSIFICACAO = "Em edição";
-const CAPA = "";
+const DURACAO = "Disponível";
+const CLASSIFICACAO = "Disponível";
+const CAPA = "img/Thumb.png";
 
 const EPISODIOS = {
   ep1: {
@@ -83,6 +83,7 @@ const heroBgEl = byId("heroBg");
 const assistirBtn = byId("assistir");
 const modal = byId("modal");
 const modalTitulo = byId("modalTitulo");
+const abrirYoutubeLink = byId("abrirYoutube");
 const fecharBtn = byId("fechar");
 const playerContainer = byId("video");
 
@@ -100,6 +101,7 @@ if (classifEl) {
 
 if (heroBgEl && CAPA.trim()) {
   heroBgEl.style.backgroundImage = `url("${CAPA.trim()}")`;
+  heroBgEl.classList.add("com-capa");
 }
 
 function extrairYoutubeId(valor) {
@@ -128,15 +130,20 @@ function abrirPiloto() {
   const videoId = extrairYoutubeId(YOUTUBE_ID);
 
   if (videoId) {
+    if (abrirYoutubeLink) {
+      abrirYoutubeLink.href = `https://youtu.be/${encodeURIComponent(videoId)}`;
+      abrirYoutubeLink.hidden = false;
+    }
     const iframe = document.createElement("iframe");
     iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0`;
     iframe.title = `${TITULO} — ${EPISODIOS.ep1.nucleo}`;
-    iframe.allow = "autoplay; fullscreen; picture-in-picture";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     iframe.allowFullscreen = true;
     iframe.loading = "eager";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     playerContainer.appendChild(iframe);
   } else {
+    if (abrirYoutubeLink) abrirYoutubeLink.hidden = true;
     const preview = criarElemento("div", "modal-preview");
     const badges = criarElemento("div", "cartao-badges");
     badges.appendChild(criarElemento("span", "tag em-edicao", "Em edição"));
@@ -166,6 +173,7 @@ function abrirPreviewEpisodio(chave) {
   if (!ep || !modal || !playerContainer || !modalTitulo) return;
 
   modalTitulo.textContent = `${ep.numero} — ${ep.titulo}`;
+  if (abrirYoutubeLink) abrirYoutubeLink.hidden = true;
   playerContainer.replaceChildren();
 
   const preview = criarElemento("div", "modal-preview");
